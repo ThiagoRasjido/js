@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Ejercicio 6</h2>
+<select id="pizza" onchange="mostrarPrecio()">
+  <option value="">-- Selecciona una pizza --</option>
+  <option value="jamon">Jamón y Queso</option>
+  <option value="muzzarella">Muzzarella</option>
+  <option value="morron">Morrón</option>
+</select>
+
+<input type="text" id="precio" readonly placeholder="Precio">
+
+<script>
+function mostrarPrecio() {
+  const precios = {
+    jamon: 950,
+    muzzarella: 800,
+    morron: 980
+  };
+  let tipo = document.getElementById("pizza").value;
+  let campo = document.getElementById("precio");
+
+  if (tipo === "") {
+    campo.value = "";
+  } else {
+    campo.value = "$" + precios[tipo];
+  }
+}
+</script>
+</body>
+</html>

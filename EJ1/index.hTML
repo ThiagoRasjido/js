@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Ejercicio 1</h2>
+<button onclick="botonPresionado(1)">1</button>
+<button onclick="botonPresionado(2)">2</button>
+<button onclick="botonPresionado(3)">3</button>
+
+<p id="resultado1"></p>
+
+<script>
+function botonPresionado(numero) {
+  document.getElementById("resultado1").textContent =
+    "Presionaste el botón " + numero;
+}
+</script>
+</body>
+</html>

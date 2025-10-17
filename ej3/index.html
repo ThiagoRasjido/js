@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Ejercicio 3</h2>
+<input type="number" id="numA" placeholder="Número A">
+<input type="number" id="numB" placeholder="Número B">
+<button onclick="mostrarMayor()">Mostrar el mayor</button>
+
+<p id="resultado3"></p>
+
+<script>
+function mostrarMayor() {
+  let a = Number(document.getElementById("numA").value);
+  let b = Number(document.getElementById("numB").value);
+
+  if (isNaN(a) || isNaN(b)) {
+    document.getElementById("resultado3").textContent = "Ingresa dos números válidos.";
+    return;
+  }
+
+  if (a === b)
+    document.getElementById("resultado3").textContent = "Ambos son iguales.";
+  else
+    document.getElementById("resultado3").textContent = "El mayor es " + (a > b ? a : b);
+}
+</script>
+</body>
+</html>

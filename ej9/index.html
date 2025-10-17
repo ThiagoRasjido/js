@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 9</title>
+</head>
+<body>
+  <h2>Complete el siguiente formulario!!</h2>
+  <h6>Cuando deje de tener el click en el password le dira si es valida la contraseña</h6>
+
+  <label>Nombre de usuario:</label><br>
+  <input type="text" id="nombre" placeholder="Ingresa tu nombre"><br><br>
+
+  <label>Clave:</label><br>
+  <input type="password" id="clave" placeholder="Ingresa tu clave" onblur="verificarClave()">
+
+  <script>
+    function verificarClave() {
+      const clave = document.getElementById("clave").value;
+      if (clave.length < 7) {
+        alert("⚠️ La clave debe tener al menos 7 caracteres.");
+      } else {
+        alert("✅ Clave válida.");
+      }
+    }
+  </script>
+</body>
+</html>

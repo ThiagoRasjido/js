@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 8 - Examen Multiple Choice</title>
+</head>
+<body>
+  <h2>Ejercicio 8 - Examen Multiple Choice (4 preguntas)</h2>
+
+  <form id="examen" onsubmit="event.preventDefault(); corregir();">
+    <div>
+      <label>1) ¿Cuál es la capital de Francia?</label><br>
+      <select id="q1">
+        <option value="">-- seleccioná --</option>
+        <option value="paris">París</option>
+        <option value="madrid">Madrid</option>
+        <option value="berlin">Berlín</option>
+      </select>
+    </div>
+    <br>
+
+    <div>
+      <label>2) ¿Cuál es el resultado de 2 + 2?</label><br>
+      <select id="q2">
+        <option value="">-- seleccioná --</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </div>
+    <br>
+
+    <div>
+      <label>3) ¿Qué lenguaje se usa en el navegador para manipular el DOM?</label><br>
+      <select id="q3">
+        <option value="">-- seleccioná --</option>
+        <option value="python">Python</option>
+        <option value="java">Java</option>
+        <option value="js">JavaScript</option>
+      </select>
+    </div>
+    <br>
+
+    <div>
+      <label>4) ¿Cuál de estas es una etiqueta HTML válida para encabezado?</label><br>
+      <select id="q4">
+        <option value="">-- seleccioná --</option>
+        <option value="h1">&lt;h1&gt;</option>
+        <option value="head">&lt;head&gt;</option>
+        <option value="div">&lt;div&gt;</option>
+      </select>
+    </div>
+    <br>
+
+    <button type="submit">Corregir</button>
+  </form>
+
+  <p id="resultado"></p>
+
+<script>
+const respuestasCorrectas = {
+  q1: 'paris',
+  q2: '4',
+  q3: 'js',
+  q4: 'h1'
+};
+
+function corregir() {
+  const ids = ['q1','q2','q3','q4'];
+  let correctas = 0;
+  let incompletas = 0;
+
+  ids.forEach(id => {
+    const val = document.getElementById(id).value;
+    if (val === "") {
+      incompletas++;
+      return;
+    }
+    if (val === respuestasCorrectas[id]) correctas++;
+  });
+
+  const tot = ids.length;
+  const incorrectas = tot - correctas - incompletas;
+
+  let msg = `Correctas: ${correctas}. Incorrectas: ${incorrectas}.`;
+  if (incompletas > 0) {
+    msg += ` Hay ${incompletas} pregunta(s) sin responder.`;
+  }
+  document.getElementById('resultado').textContent = msg;
+}
+</script>
+</body>
+</html>

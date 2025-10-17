@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<h2>Ejercicio 2 (corregido)</h2>
+
+
+<input type="text" id="numeroTexto" placeholder="Escribí un número aquí">
+<button onclick="mostrarAlCubo()">Mostrar numero al cubo</button>
+
+<script>
+function mostrarAlCubo() {
+
+  const txt = document.getElementById('numeroTexto').value.trim();
+
+  if (txt === "") {
+    alert("Por favor, ingresá un número.");
+    return;
+  }
+
+  
+  const n = Number(txt);
+
+ 
+  if (!Number.isFinite(n)) {
+    alert("El valor ingresado no es un número válido.");
+    return;
+  }
+
+
+  const cubo = n * n * n; 
+
+  
+  alert("El cubo de " + n + " es " + cubo + ".");
+}
+</script>
+</head>
+<body>
+    
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Ejercicio 5</h2>
+<input type="password" id="clave1" placeholder="Clave">
+<input type="password" id="clave2" placeholder="Repetir clave">
+<button onclick="verificarClaves()">Verificar</button>
+
+<p id="resultado5"></p>
+
+<script>
+function verificarClaves() {
+  let c1 = document.getElementById("clave1").value;
+  let c2 = document.getElementById("clave2").value;
+
+  if (c1 === "" || c2 === "") {
+    document.getElementById("resultado5").textContent = "Completá ambas claves.";
+    return;
+  }
+
+  if (c1 === c2)
+    document.getElementById("resultado5").textContent = "Las claves coinciden ✅";
+  else
+    document.getElementById("resultado5").textContent = "Las claves NO coinciden ❌";
+}
+</script>
+</body>
+</html>
